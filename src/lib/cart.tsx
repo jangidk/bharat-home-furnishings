@@ -1,5 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { getProduct, type Product } from "./products";
+import { catalogQueryOptions } from "./catalog";
 
 export type CartLine = { slug: string; qty: number };
 type Ctx = {
@@ -23,7 +25,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, []);
   useEffect(() => { if (loaded) localStorage.setItem(KEY, JSON.stringify(raw)); }, [raw, loaded]);
 
-  const lines = raw.flatMap((l) => { const product = getProduct(l.slug); return product ? [{ ...l, product }] : []; });
+  const { data: catalog } = useQuery(catalogQueryOptions);
+  const lines = raw.flatMap((l) => { const product = catalog ? catalog.products.find((p) => p.slug === l.slug) : getProduct(l.slug); return product ? [{ ...l, product }] : []; });
   const value: Ctx = {
     lines,
     add: (slug, qty = 1) => setRaw((r) => r.some((l) => l.slug === slug) ? r.map((l) => l.slug === slug ? { ...l, qty: Math.min(10, l.qty + qty) } : l) : [...r, { slug, qty }]),

@@ -16,12 +16,20 @@ export const getCatalog = createServerFn({ method: "GET" }).handler(async () => 
     } },
   });
   const [products, categories] = await Promise.all([
-    client.from("products").select("slug,name,category,price,mrp,image,description,dimensions,material,tags").order("sort_order").order("slug").range(0, 999),
+    client.from("products").select("slug,name,category,price,mrp,image,images,description,dimensions,material,tags,stock").order("sort_order").order("slug").range(0, 999),
     client.from("categories").select("slug,name,image,blurb").order("sort_order").order("slug").range(0, 999),
   ]);
   if (products.error || categories.error) {
     console.error("Catalog read failed", products.error?.code, categories.error?.code);
     throw new Error("Products could not be loaded. Please try again.");
   }
-  return { products: products.data, categories: categories.data };
+  // Owner-uploaded photos live in a private bucket; sign them for display.
+  const paths = [...new Set(products.data.flatMap((p) => [p.image, ...p.images]).filter((v) => v.includes("/") && !v.startsWith("https://")))];
+  const signed = new Map<string, string>();
+  if (paths.length) {
+    const { data } = await client.storage.from("product-images").createSignedUrls(paths, 60 * 60 * 24 * 7);
+    for (const d of data ?? []) if (d.path && d.signedUrl) signed.set(d.path, d.signedUrl);
+  }
+  const sign = (v: string) => signed.get(v) ?? v;
+  return { products: products.data.map((p) => ({ ...p, image: sign(p.image), images: p.images.map(sign) })), categories: categories.data };
 });

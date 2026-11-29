@@ -22,6 +22,7 @@ export const categories: Category[] = [
 export type Product = {
   slug: string; name: string; category: string; price: number; mrp: number; image: string;
   description: string; dimensions: string; material: string; tags: ("featured" | "bestseller" | "new")[];
+  stock?: number; images?: string[];
 };
 
 export const products: Product[] = [

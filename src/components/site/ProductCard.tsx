@@ -18,8 +18,8 @@ export function ProductCard({ product }: { product: Product }) {
           <span className="font-bold text-primary">{formatINR(product.price)}</span>
           <span className="text-sm text-muted-foreground line-through">{formatINR(product.mrp)}</span>
         </div>
-        <button onClick={() => { add(product.slug); toast.success(`${product.name} added to cart`); }} className="mt-3 rounded-md border border-primary py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground">
-          Add to Cart
+        <button disabled={product.stock === 0} onClick={() => { add(product.slug); toast.success(`${product.name} added to cart`); }} className="mt-3 rounded-md border border-primary py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground disabled:pointer-events-none disabled:opacity-50">
+          {product.stock === 0 ? "Out of Stock" : "Add to Cart"}
         </button>
       </div>
     </div>

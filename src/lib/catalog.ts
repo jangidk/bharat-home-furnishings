@@ -24,11 +24,12 @@ export function resolveCatalogImage(image: string): string {
   throw new Error("A product image is unavailable.");
 }
 
-type CatalogProduct = Omit<Product, "tags"> & { tags: string[] };
+type CatalogProduct = Omit<Product, "tags" | "images"> & { tags: string[]; images?: string[] };
 export function toStorefrontProduct(row: CatalogProduct): Product {
   return {
     ...row,
     image: resolveCatalogImage(row.image),
+    images: (row.images ?? []).filter((i) => i.startsWith("https://") || i in catalogImages).map(resolveCatalogImage),
     tags: row.tags.filter((tag): tag is Product["tags"][number] => tag === "featured" || tag === "bestseller" || tag === "new"),
   };
 }

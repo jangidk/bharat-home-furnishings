@@ -15,6 +15,13 @@
       "when": 1795799648968,
       "tag": "0001_restrict_catalog_write_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795966922365,
+      "tag": "0002_owner_panel",
+      "breakpoints": true
     }
   ]
 }
