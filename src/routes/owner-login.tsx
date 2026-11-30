@@ -31,21 +31,21 @@ function OwnerLogin() {
     e.preventDefault(); setBusy(true);
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     setBusy(false);
-    if (error) return toast.error("Email or password is incorrect.");
+    if (error) { toast.error("Email or password is incorrect."); return; }
     navigate({ to: "/owner" });
   };
   const savePassword = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (password.length < 8) return toast.error("Use at least 8 characters.");
+    if (password.length < 8) { toast.error("Use at least 8 characters."); return; }
     setBusy(true);
     const { error } = await supabase.auth.updateUser({ password });
     setBusy(false);
-    if (error) return toast.error("Password could not be saved. Request a new link.");
+    if (error) { toast.error("Password could not be saved. Request a new link."); return; }
     toast.success("Password saved");
     navigate({ to: "/owner" });
   };
   const requestLink = async () => {
-    if (!email) return toast.error("Enter the owner email first.");
+    if (!email) { toast.error("Enter the owner email first."); return; }
     setBusy(true);
     try { await sendLink({ data: { email } }); toast.success("If this is the owner email, a link has been sent. Check your inbox."); }
     catch { toast.error("The link could not be sent. Try again later."); }

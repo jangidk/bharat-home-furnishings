@@ -22,6 +22,13 @@
       "when": 1795966922365,
       "tag": "0002_owner_panel",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796045882802,
+      "tag": "0003_allow_public_role_check",
+      "breakpoints": true
     }
   ]
 }

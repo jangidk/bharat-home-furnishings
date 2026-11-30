@@ -29,7 +29,7 @@ export function toStorefrontProduct(row: CatalogProduct): Product {
   return {
     ...row,
     image: resolveCatalogImage(row.image),
-    images: (row.images ?? []).filter((i) => i.startsWith("https://") || i in catalogImages).map(resolveCatalogImage),
+    ...(row.images ? { images: row.images.filter((i) => i.startsWith("https://") || i in catalogImages).map(resolveCatalogImage) } : {}),
     tags: row.tags.filter((tag): tag is Product["tags"][number] => tag === "featured" || tag === "bestseller" || tag === "new"),
   };
 }

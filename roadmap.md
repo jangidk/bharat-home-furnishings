@@ -6,5 +6,7 @@
 - [x] Verify all 12 product pages, categories, images, prices, and cart actions
 - [ ] Orders tables and customer login
 - [ ] Orders: COD checkout, confirmation, order tracking
-- [ ] Admin dashboard: products, images, stock, orders, customers, categories, reports
+- [x] Owner panel: login, products (add/edit/delete, images, SKU, prices), stock
+- [ ] Owner first sign-in (waits on owner setting a password from the emailed link)
+- [ ] Admin extras: orders, customers, categories, reports
 - [ ] Razorpay (blocked: needs user's Razorpay account)

@@ -34,3 +34,7 @@ use the editor.
 - Shared site chrome (header, footer, WhatsApp button) lives in src/components/site and is mounted in __root.tsx.
 - Shop reads the catalog through a public read-only server function and TanStack Query; existing home/product/cart catalog consumers remain unchanged in this phase to preserve scope.
 - Database image references use stable bundled filenames resolved in the catalog adapter (or HTTPS URLs), not hashed build URLs, so existing images survive deployments.
+- Owner access = admin row in user_roles, granted only by trigger for emails in private owner_emails; public signup is disabled and owner gets a set-password link via sendOwnerSetupLink. Why: no hardcoded passwords or public admin signup.
+- Owner panel writes products directly through the browser client; RLS (has_role admin) is the authorization. Inactive products are hidden by RLS.
+- Owner photos live in private bucket product-images as paths containing '/'; the catalog server fn signs them for display.
+- Shop, product page and cart read the database catalog (catalogQueryOptions); home still uses src/lib/products.ts.

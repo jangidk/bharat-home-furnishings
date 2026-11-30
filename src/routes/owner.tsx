@@ -160,16 +160,16 @@ function ProductForm({ row, categories, show, onClose, onSaved }: { row: Row | n
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const price = Number(f.price), mrp = Number(f.mrp), stock = Number(f.stock);
-    if (!f.name.trim()) return toast.error("Name is required");
-    if (!Number.isInteger(price) || !Number.isInteger(mrp) || price <= 0 || mrp < price) return toast.error("Enter whole-rupee prices; regular price must be at least the sale price");
-    if (!Number.isInteger(stock) || stock < 0) return toast.error("Stock must be 0 or more");
-    if (!images.length) return toast.error("Add at least one image");
+    if (!f.name.trim()) { toast.error("Name is required"); return; }
+    if (!Number.isInteger(price) || !Number.isInteger(mrp) || price <= 0 || mrp < price) { toast.error("Enter whole-rupee prices; regular price must be at least the sale price"); return; }
+    if (!Number.isInteger(stock) || stock < 0) { toast.error("Stock must be 0 or more"); return; }
+    if (!images.length) { toast.error("Add at least one image"); return; }
     setBusy(true);
     const payload = { name: f.name.trim(), category: f.category, description: f.description, price, mrp, sku: f.sku.trim(), dimensions: f.dimensions, material: f.material, stock, is_active: f.is_active, image: images[0]!, images };
     const res = row ? await supabase.from("products").update(payload).eq("id", row.id)
       : await supabase.from("products").insert({ ...payload, slug: `${slugify(f.name)}-${crypto.randomUUID().slice(0, 4)}`, sort_order: 100 });
     setBusy(false);
-    if (res.error) return toast.error("Save failed");
+    if (res.error) { toast.error("Save failed"); return; }
     toast.success("Product saved"); onSaved();
   };
 
