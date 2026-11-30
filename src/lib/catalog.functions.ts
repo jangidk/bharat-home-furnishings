@@ -27,7 +27,9 @@ export const getCatalog = createServerFn({ method: "GET" }).handler(async () => 
   const paths = [...new Set(products.data.flatMap((p) => [p.image, ...p.images]).filter((v) => v.includes("/") && !v.startsWith("https://")))];
   const signed = new Map<string, string>();
   if (paths.length) {
-    const { data } = await client.storage.from("product-images").createSignedUrls(paths, 60 * 60 * 24 * 7);
+    // Bucket is owner-only; sign only photos of products the public may already see.
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data } = await supabaseAdmin.storage.from("product-images").createSignedUrls(paths, 60 * 60 * 24 * 7);
     for (const d of data ?? []) if (d.path && d.signedUrl) signed.set(d.path, d.signedUrl);
   }
   const sign = (v: string) => signed.get(v) ?? v;
